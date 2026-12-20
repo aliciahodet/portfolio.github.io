@@ -8,76 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
-<style>
-  :root{--creme:#F3F1ED;--bande:#6A5C3C;--bordeaux:#6C1D1C;--sombre:#4A0D10;--or:#8A6E3A;--rose:#E4BBC0;
-    --script:'Pinyon Script','Snell Roundhand',cursive;--texte:'Jost','Helvetica Neue',sans-serif}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--texte);font-weight:300;color:var(--sombre);line-height:1.6;background:var(--bordeaux)}
-  body.bloque{overflow:hidden}
-  a{color:inherit}:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-
-  /* Fond peint fixe : assets/fond.jpg */
-  .fond{position:fixed;inset:0;z-index:-1;background:url('assets/fond.jpg') center/cover no-repeat,
-    linear-gradient(90deg,#7a2a30,#8b5a3a 30%,#6b6a2c 50%,#8a3a44 75%,#5a1a20)}
-
-  /* ---------- Intro : cadenas et clé ---------- */
-  #intro{position:fixed;inset:0;z-index:50;background:var(--bordeaux);cursor:none;touch-action:none;transition:opacity .9s ease,visibility .9s}
-  #intro.ouvert{opacity:0;visibility:hidden}
-  #cadenas{position:absolute;left:50%;top:50%;width:clamp(110px,16vw,155px);transform:translate(-50%,-50%);transition:transform .5s,filter .5s}
-  #intro.deverrouille #cadenas{transform:translate(-50%,-50%) scale(1.15) rotate(-6deg);filter:drop-shadow(0 0 30px #f3db9a)}
-  #cle{position:absolute;left:0;top:0;width:clamp(110px,15vw,160px);pointer-events:none;will-change:transform;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
-  .invite{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:var(--rose);font-size:.95rem;letter-spacing:.12em}
-  #entrer{position:absolute;right:1rem;bottom:1rem;background:none;border:0;color:var(--rose);font:inherit;font-size:.85rem;cursor:pointer;text-decoration:underline}
-
-  /* ---------- Navigation ---------- */
-  header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;
-    padding:.6rem clamp(1rem,4vw,3rem);background:rgba(122,58,66,.88);backdrop-filter:blur(6px);color:var(--creme)}
-  .logo{font-family:var(--script);font-size:1.7rem;text-decoration:none}
-  nav{display:flex;gap:clamp(.8rem,2.5vw,2rem);flex-wrap:wrap;justify-content:flex-end}
-  nav a{text-decoration:none;font-size:.95rem}nav a:hover{text-decoration:underline;text-underline-offset:5px}
-
-  /* ---------- Accueil ---------- */
-  .hero{min-height:78svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--creme);padding:6rem 1rem 3rem}
-  .hero small{font-size:.8rem;letter-spacing:.5em;font-weight:500;padding-left:.5em}
-  .hero h1{font-family:var(--script);font-weight:400;font-size:clamp(3.6rem,13vw,8rem);line-height:1.1;text-shadow:0 3px 18px rgba(74,13,16,.45)}
-  .hero p{margin-top:.8rem;font-size:1.05rem;letter-spacing:.06em}
-
-  /* ---------- Cartes crème ---------- */
-  .page{max-width:1000px;margin:0 auto;padding:0 clamp(.8rem,4vw,2rem) 3rem;display:grid;gap:2.5rem}
-  .carte{background:var(--creme);border-radius:40px 40px 6px 6px;overflow:hidden;box-shadow:0 20px 50px rgba(40,5,8,.35)}
-  .duo{display:grid;grid-template-columns:minmax(120px,32%) 1fr}
-  .duo .bande{background:var(--bande);display:flex;align-items:center;justify-content:center;padding:1.2rem .6rem}
-  .duo .bande img{width:100%;max-width:230px;height:auto}
-  .contenu{padding:clamp(1.4rem,4vw,3rem)}
-  h2{font-family:var(--script);font-weight:400;color:var(--or);font-size:clamp(2.6rem,7vw,4.2rem);line-height:1.1;margin-bottom:1rem;text-shadow:0 6px 14px rgba(138,110,58,.25)}
-  .contenu p{text-align:justify;font-size:.98rem;color:var(--sombre)}
-  .contenu p+p{margin-top:1.1rem}
-
-  .liste{list-style:none}
-  .liste li{padding:1rem 0;border-top:1px solid rgba(74,13,16,.2)}
-  .liste b{display:block;font-weight:500;font-size:1.1rem;color:var(--bordeaux)}
-
-  /* Cadres dorés */
-  .or{background:linear-gradient(135deg,#F3DB9A,#C9A24D 50%,#8a6a25);padding:9px;border-radius:14px;box-shadow:0 8px 18px rgba(0,0,0,.3)}
-  .or>div{aspect-ratio:4/5;border-radius:6px;background-size:cover;background-position:center}
-  .trois{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.4rem;margin-top:1.5rem}
-  .trois .or:nth-child(1)>div{background-image:url('assets/prod1.jpg'),linear-gradient(160deg,var(--rose),#9A5F6E)}
-  .trois .or:nth-child(2)>div{background-image:url('assets/prod2.jpg'),linear-gradient(160deg,#6C1D1C,#9A5F6E)}
-  .trois .or:nth-child(3)>div{background-image:url('assets/prod3.jpg'),linear-gradient(160deg,#6A5C3C,var(--rose))}
-  .video{margin-top:1.5rem;max-width:560px}
-  .video>div{aspect-ratio:16/10;position:relative;background-image:url('assets/video.jpg'),radial-gradient(ellipse,#7d1a28,#2a0505)}
-  .video button{position:absolute;inset:0;margin:auto;width:4rem;height:4rem;border-radius:50%;border:0;cursor:pointer;background:rgba(243,241,237,.88);color:var(--bordeaux);font-size:1.4rem;padding-left:.2rem}
-
-  .sombre{background:var(--sombre);color:var(--creme)}
-  .sombre .contenu p{color:var(--creme);text-align:left}
-  .sombre a.mail{font-family:var(--script);font-size:clamp(1.8rem,5vw,3rem);text-decoration:none;color:var(--rose)}
-  .liens{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.2rem}
-  footer{padding:2rem;text-align:center;font-size:.85rem;color:var(--creme)}
-
-  @media (max-width:560px){nav{display:none}header{justify-content:center}.duo{grid-template-columns:34% 1fr}.contenu p{font-size:.9rem}}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body class="bloque">
 <div class="fond" aria-hidden="true"></div>
