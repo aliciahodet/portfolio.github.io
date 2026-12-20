@@ -33,7 +33,7 @@
 
 <main class="page">
   <section class="carte duo" id="apropos">
-    <div class="bande"><img src="assets/cadres.png" alt="Portraits d'Alicia dans des cadres dorés"></div>
+    <div class="bande"><img src="image-accueil/cadres.png" alt="Portraits d'Alicia dans des cadres dorés"></div>
     <div class="contenu">
       <h2>About me</h2>
       <p>Passionnée par la création et la communication, j'ai à cœur de m'épanouir dans un métier qui m'inspire chaque jour. Curieuse, rigoureuse, créative et toujours prête à apprendre, j'aime imaginer, et donner vie à des projets qui ont du sens.</p>
@@ -75,16 +75,19 @@
 <script>
 (function(){
   var intro=document.getElementById('intro'),cle=document.getElementById('cle'),cad=document.getElementById('cadenas'),fait=false;
-  var TX=10,TY=135; /* pointe de la clé dans l'image */
-  function place(x,y){var k=cle.offsetWidth/160;cle.style.transform='translate('+(x-TX*k)+'px,'+(y-TY*k)+'px)'}
-  function trou(){var r=cad.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height*0.71}}
+  /* la pointe de la clé = milieu du bas de l'image */
+  function place(x,y){cle.style.transform='translate('+(x-cle.offsetWidth/2)+'px,'+(y-cle.offsetHeight)+'px)'}
   function ouvrir(){
-    if(fait)return;fait=true;var t=trou();place(t.x,t.y);
+    if(fait)return;fait=true;var r=cad.getBoundingClientRect();place(r.left+r.width/2,r.top+r.height*.7);
     cle.style.transition='transform .35s';intro.classList.add('deverrouille');
     setTimeout(function(){intro.classList.add('ouvert');document.body.classList.remove('bloque')},900);
   }
-  function bouge(e){if(fait)return;place(e.clientX,e.clientY);var t=trou();if(Math.hypot(e.clientX-t.x,e.clientY-t.y)<34)ouvrir()}
-  place(innerWidth*.68,innerHeight*.3+TY*(cle.offsetWidth/160));
+  function bouge(e){
+    if(fait)return;place(e.clientX,e.clientY);var r=cad.getBoundingClientRect();
+    if(e.clientX>r.left+r.width*.2&&e.clientX<r.right-r.width*.2&&e.clientY>r.top+r.height*.3&&e.clientY<r.bottom-r.height*.1)ouvrir();
+  }
+  function depart(){place(innerWidth*.68,innerHeight*.5)}
+  cle.addEventListener('load',depart);depart();
   intro.addEventListener('pointermove',bouge);
   intro.addEventListener('pointerdown',bouge);
   document.getElementById('entrer').addEventListener('click',function(e){e.stopPropagation();ouvrir()});
