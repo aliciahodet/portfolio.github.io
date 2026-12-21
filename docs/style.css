@@ -66,3 +66,29 @@ footer{padding:2rem;text-align:center;font-size:.85rem;color:var(--creme)}
 
 @media (max-width:560px){nav{display:none}header{justify-content:center}.duo{grid-template-columns:34% 1fr}.contenu p{font-size:.9rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---------- Version fidèle à la maquette Canva ---------- */
+.hero{min-height:62svh}
+.accueil,.burger{display:none}
+.carte{overflow:visible}
+.a-propos{position:relative;padding-left:7%;grid-template-columns:34% 1fr;border-radius:40px 40px 0 0}
+.a-propos .bande{position:relative;min-height:340px;padding:0}
+.a-propos .contenu{padding-bottom:clamp(170px,36vw,360px)}
+.a-propos .contenu p{color:#5A0F12}
+.photo{position:absolute;margin:0;padding:6%;background:linear-gradient(135deg,#F3DB9A,#C9A24D 50%,#8a6a25);
+  box-shadow:0 10px 20px rgba(0,0,0,.35),inset 0 0 0 4px #E8CC80,inset 0 0 0 6px #8a6a25}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.ovale{left:8%;top:110px;width:54%;aspect-ratio:3/4;border-radius:50%;transform:rotate(-8deg)}
+.rect{left:44%;top:250px;width:50%;aspect-ratio:3/4;border-radius:6px}
+.eventail{position:absolute;left:50%;bottom:-5%;width:108%;max-width:none;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4))}
+.hero h1{text-shadow:0 3px 18px rgba(74,13,16,.35)}
+@media (max-width:560px){
+  header{justify-content:space-between}
+  .accueil{display:block;position:absolute;left:50%;transform:translateX(-50%);text-decoration:none}
+  .logo{font-size:1.5rem}
+  .burger{display:flex;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:.4rem}
+  .burger span{display:block;width:24px;height:1.5px;background:var(--creme)}
+  nav{display:none}
+  nav.ouvert{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(122,58,66,.97);padding:1rem 1.5rem;gap:.9rem}
+  .a-propos .bande{min-height:300px}.ovale{top:90px}.rect{top:210px}
+}
