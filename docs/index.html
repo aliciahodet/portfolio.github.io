@@ -22,7 +22,9 @@
 
 <header>
   <a class="logo" href="#accueil">Alicia Hodet</a>
+  <a class="accueil" href="#accueil">Accueil</a>
   <nav aria-label="Navigation principale"><a href="#apropos">About me</a><a href="#experiences">Expériences</a><a href="#productions">Productions</a><a href="#audiovisuel">Audiovisuel</a><a href="#contact">Contact</a></nav>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
 
 <section class="hero" id="accueil">
@@ -32,66 +34,16 @@
 </section>
 
 <main class="page">
-  <section class="carte duo" id="apropos">
-    <div class="bande"><img src="image-accueil/cadres.png" alt="Portraits d'Alicia dans des cadres dorés"></div>
+  <section class="carte duo a-propos" id="apropos">
+    <div class="bande">
+      <figure class="photo ovale"><img src="image-accueil/photo1.jpg" alt="Portrait d'Alicia"></figure>
+      <figure class="photo rect"><img src="image-accueil/photo2.jpg" alt="Portrait d'Alicia"></figure>
+    </div>
     <div class="contenu">
       <h2>About me</h2>
       <p>Passionnée par la création et la communication, j'ai à cœur de m'épanouir dans un métier qui m'inspire chaque jour. Curieuse, rigoureuse, créative et toujours prête à apprendre, j'aime imaginer, et donner vie à des projets qui ont du sens.</p>
       <p>Mon terrain de jeu ? Le digital sous toutes ses formes : création de contenu pour les réseaux sociaux, identité visuelle, storytelling de marque… J'aime décrypter les tendances, capter l'attention et transformer une simple idée en quelque chose qui résonne vraiment auprès des audiences.</p>
       <p>Je serai sincèrement heureuse de pouvoir mettre mon énergie et mes idées au service de votre entreprise, afin de faire de cette expérience un véritable échange humain et une belle réussite commune.</p>
     </div>
+    <img class="eventail" src="image-accueil/eventail.png" alt="">
   </section>
-
-  <section class="carte" id="experiences"><div class="contenu">
-    <h2>Expériences</h2>
-    <ul class="liste">
-      <li><b>Épopées Héroïques</b>Chargée de communication : relations presse, avant-premières, partenariats avec les cinémas.</li>
-      <li><b>Ostréapolis, Golfe du Morbihan</b>Stage : contenus réseaux sociaux, scripts de Reels, coordination avec un graphiste, programmation estivale.</li>
-      <li><b>Étincelle, Vannes</b>Projet de fin d'études : un événement dédié à l'artisanat d'art, à l'Hôtel de Limur.</li>
-    </ul>
-  </div></section>
-
-  <section class="carte" id="productions"><div class="contenu">
-    <h2>Productions</h2>
-    <p>Mes contenus pour les réseaux sociaux : Reels, posts et visuels.</p>
-    <div class="trois"><div class="or"><div></div></div><div class="or"><div></div></div><div class="or"><div></div></div></div>
-  </div></section>
-
-  <section class="carte" id="audiovisuel"><div class="contenu">
-    <h2>Audiovisuel</h2>
-    <p>Mon travail autour du film avec Épopées Héroïques : avant-premières, partenariats, promotion.</p>
-    <div class="or video"><div><button type="button" aria-label="Lire la vidéo">▶</button></div></div>
-  </div></section>
-
-  <section class="carte sombre" id="contact"><div class="contenu">
-    <h2>Contact</h2>
-    <p>Une marque à raconter, un projet, un stage ? Écrivez-moi.</p>
-    <p style="margin-top:1rem"><a class="mail" href="mailto:hodet.alicia@orange.fr">hodet.alicia@orange.fr</a></p>
-    <div class="liens"><a href="tel:+33640496484">06 40 49 64 84</a><a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a></div>
-  </div></section>
-</main>
-<footer>© 2026 Alicia Hodet</footer>
-
-<script>
-(function(){
-  var intro=document.getElementById('intro'),cle=document.getElementById('cle'),cad=document.getElementById('cadenas'),fait=false;
-  /* la pointe de la clé = milieu du bas de l'image */
-  function place(x,y){cle.style.transform='translate('+(x-cle.offsetWidth/2)+'px,'+(y-cle.offsetHeight)+'px)'}
-  function ouvrir(){
-    if(fait)return;fait=true;var r=cad.getBoundingClientRect();place(r.left+r.width/2,r.top+r.height*.7);
-    cle.style.transition='transform .35s';intro.classList.add('deverrouille');
-    setTimeout(function(){intro.classList.add('ouvert');document.body.classList.remove('bloque')},900);
-  }
-  function bouge(e){
-    if(fait)return;place(e.clientX,e.clientY);var r=cad.getBoundingClientRect();
-    if(e.clientX>r.left+r.width*.2&&e.clientX<r.right-r.width*.2&&e.clientY>r.top+r.height*.3&&e.clientY<r.bottom-r.height*.1)ouvrir();
-  }
-  function depart(){place(innerWidth*.68,innerHeight*.5)}
-  cle.addEventListener('load',depart);depart();
-  intro.addEventListener('pointermove',bouge);
-  intro.addEventListener('pointerdown',bouge);
-  document.getElementById('entrer').addEventListener('click',function(e){e.stopPropagation();ouvrir()});
-})();
-</script>
-</body>
-</html>
