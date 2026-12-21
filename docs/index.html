@@ -47,3 +47,39 @@
     </div>
     <img class="eventail" src="image-accueil/eventail.png" alt="">
   </section>
+  <footer>© 2026 Alicia Hodet</footer>
+
+</main>
+
+<script>
+(function(){
+  var intro=document.getElementById('intro'),cle=document.getElementById('cle'),cad=document.getElementById('cadenas'),fait=false;
+  /* la pointe de la clé = milieu du bas de l'image */
+  function place(x,y){cle.style.transform='translate('+(x-cle.offsetWidth/2)+'px,'+(y-cle.offsetHeight)+'px)'}
+  function ouvrir(){
+    if(fait)return;fait=true;
+    var r=cad.getBoundingClientRect();place(r.left+r.width/2,r.top+r.height*.75);
+    cle.style.transition='transform .35s';intro.classList.add('deverrouille');
+    setTimeout(function(){intro.classList.add('ouvert');document.body.classList.remove('bloque')},900);
+  }
+  /* la clé touche le cadenas : les deux rectangles se chevauchent */
+  function touche(){
+    var a=cle.getBoundingClientRect(),b=cad.getBoundingClientRect(),mx=b.width*.2,my=b.height*.2;
+    return a.right>b.left+mx&&a.left<b.right-mx&&a.bottom>b.top+my&&a.top<b.bottom-my;
+  }
+  function bouge(e){if(fait)return;place(e.clientX,e.clientY);if(touche())ouvrir()}
+  function depart(){place(innerWidth*.7,innerHeight*.55)}
+  cle.addEventListener('load',depart);depart();
+  document.addEventListener('pointermove',bouge);
+  document.addEventListener('pointerdown',bouge);
+  cad.addEventListener('click',ouvrir);
+  document.getElementById('entrer').addEventListener('click',function(e){e.stopPropagation();ouvrir()});
+})();
+</script>
+<script>
+  var b=document.querySelector('.burger'),n=document.querySelector('nav');
+  b.addEventListener('click',function(){var o=n.classList.toggle('ouvert');b.setAttribute('aria-expanded',o)});
+  n.addEventListener('click',function(){n.classList.remove('ouvert')});
+</script>
+</body>
+</html>
